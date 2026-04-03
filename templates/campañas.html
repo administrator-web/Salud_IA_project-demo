@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Salud IA | Campanas{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <header class="rounded-[2rem] border border-primary/10 bg-white p-7 shadow-sm">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wide text-secondary">MINSA Nicaragua</p>
+        <h1 class="mt-2 text-3xl font-black text-slate-900">Campanas y Estrategias Maestras</h1>
+        <p class="mt-2 text-sm text-slate-600">Portal de divulgacion para lineas de accion preventiva y comunicados territoriales.</p>
+      </div>
+      <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 text-sm font-bold text-secondary hover:text-secondary/80">
+        Ver portal oficial
+        <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-[2rem] border border-slate-200 shadow-sm transition-all hover:-translate-y-1 hover:border-secondary/30 hover:shadow-lg">
+      <img src="{% static 'img/slide12.jpg' %}" alt="Escuelas Saludables" class="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/10 mix-blend-overlay"></div>
+      <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+        <p class="flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-secondary/90">MINSA Oficial
+          <svg class="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </p>
+        <h2 class="mt-1 text-lg font-extrabold leading-tight">Escuelas Saludables</h2>
+        <p class="mt-1 text-xs text-white/85">Promocion de higiene, nutricion y vigilancia escolar.</p>
+      </div>
+    </a>
+
+    <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-[2rem] border border-slate-200 shadow-sm transition-all hover:-translate-y-1 hover:border-secondary/30 hover:shadow-lg">
+      <img src="{% static 'img/slide19.jpeg' %}" alt="Juventud" class="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/10 mix-blend-overlay"></div>
+      <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+        <p class="flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-secondary/90">MINSA Oficial
+          <svg class="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </p>
+        <h2 class="mt-1 text-lg font-extrabold leading-tight">Juventud Divino Tesoro</h2>
+        <p class="mt-1 text-xs text-white/85">Atencion integral para adolescentes y jovenes.</p>
+      </div>
+    </a>
+
+    <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-[2rem] border border-slate-200 shadow-sm transition-all hover:-translate-y-1 hover:border-secondary/30 hover:shadow-lg">
+      <img src="{% static 'img/slide13.png' %}" alt="Adultos Mayores" class="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/10 mix-blend-overlay"></div>
+      <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+        <p class="flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-secondary/90">MINSA Oficial
+          <svg class="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </p>
+        <h2 class="mt-1 text-lg font-extrabold leading-tight">Adultos Mayores</h2>
+        <p class="mt-1 text-xs text-white/85">Acompanamiento, control cronico y bienestar funcional.</p>
+      </div>
+    </a>
+
+    <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-[2rem] border border-slate-200 shadow-sm transition-all hover:-translate-y-1 hover:border-secondary/30 hover:shadow-lg">
+      <img src="{% static 'img/slide11.jpg' %}" alt="Mujeres Saludables" class="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/10 mix-blend-overlay"></div>
+      <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+        <p class="flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-secondary/90">MINSA Oficial
+          <svg class="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </p>
+        <h2 class="mt-1 text-lg font-extrabold leading-tight">Mujeres Saludables</h2>
+        <p class="mt-1 text-xs text-white/85">Prevencion comunitaria y atencion con enfoque de ciclo de vida.</p>
+      </div>
+    </a>
+  </div>
+
+  <section class="mt-10">
+    <div class="mb-4 flex items-end justify-between">
+      <h2 class="text-2xl font-black text-slate-900">Comunicados Locales</h2>
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">REST Ready</p>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {% for _ in "123456" %}
+      <article class="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="h-4 w-24 rounded-full bg-slate-200 shimmer"></div>
+        <div class="mt-4 h-6 w-5/6 rounded-md bg-slate-200 shimmer"></div>
+        <div class="mt-3 h-4 w-full rounded-md bg-slate-100 shimmer"></div>
+        <div class="mt-2 h-4 w-11/12 rounded-md bg-slate-100 shimmer"></div>
+        <div class="mt-2 h-4 w-9/12 rounded-md bg-slate-100 shimmer"></div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</section>
+{% endblock %}

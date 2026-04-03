@@ -1,0 +1,100 @@
+<!-- Sección: Rutinas de Ejercicio y Terapias -->
+<section class="bg-gradient-to-b from-[#93e4d2] to-[#68ada0] py-16">
+    <div class="max-w-6xl mx-auto px-6">
+
+        <!-- Encabezado -->
+        <div class="text-center mb-12 opacity-0 translate-y-6 transition-all duration-1000 scroll-reveal">
+            <h2 class="text-4xl font-extrabold text-white mb-4">
+                Rutinas de Ejercicio y Terapéuticas
+            </h2>
+            <p class="text-white max-w-2xl mx-auto">
+                Mantén tu cuerpo activo y fortalece tu salud física y mental con
+                programas de actividad adaptados a diferentes necesidades.
+            </p>
+        </div>
+
+        <!-- Grid de Cards -->
+        <div class="grid gap-8 md:grid-cols-3">
+            <!-- Card 1 -->
+            <div
+                class="bg-gray-600 rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transform transition hover:scale-105 opacity-0 translate-y-6 scroll-reveal delay-100">
+                <img src="/static/img/slide15.jpeg" alt="Ejercicios cardiovasculares" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-[#00A884] mb-2 text-center">Cardio Saludable</h3>
+                    <p class="text-white mb-4">
+                        Caminatas, ciclismo suave o trote ligero para fortalecer el corazón,
+                        mejorar la circulación y aumentar la resistencia.
+                    </p>
+                    <a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-block bg-[#0099CC] hover:bg-[#00A884] text-white font-medium py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                        Más información
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+                class="bg-gray-600 rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transform transition hover:scale-105 opacity-0 translate-y-6 scroll-reveal delay-200">
+                <img src="/static/img/slide16.jpeg" alt="Terapia física" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-[#00A884] mb-2 text-center">Fortalecimiento Muscular</h3>
+                    <p class="text-white mb-4">
+                        Ejercicios con bandas elásticas o pesas ligeras para aumentar la masa muscular
+                        y proteger las articulaciones.
+                    </p>
+                    <a href="https://www.cdc.gov/physicalactivity/basics/spanish/index.htm" target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-block bg-[#0099CC] hover:bg-[#00A884] text-white font-medium py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                        Más información
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+                class="bg-gray-600 rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transform transition hover:scale-105 opacity-0 translate-y-6 scroll-reveal delay-300">
+                <img src="/static/img/slide17.jpeg" alt="Terapia física" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-[#00A884] mb-2 text-center">Terapias Físicas</h3>
+                    <p class="text-white mb-4">
+                        Estiramientos, pilates o yoga terapéutico para mejorar la movilidad,
+                        aliviar dolores y prevenir lesiones.
+                    </p>
+                    <a href="https://www.cdc.gov/physicalactivity/basics/spanish/index.htm" target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-block bg-[#0099CC] hover:bg-[#00A884] text-white font-medium py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                        Más información
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const scrollElements = document.querySelectorAll('.scroll-reveal');
+
+        const elementInView = (el, offset = 0) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+        };
+
+        const displayScrollElement = (el) => {
+            el.classList.remove('opacity-0', 'translate-y-6');
+            el.classList.add('opacity-100', 'translate-y-0');
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach(el => {
+                if (elementInView(el, 100)) {
+                    displayScrollElement(el);
+                }
+            })
+        }
+
+        window.addEventListener('scroll', handleScrollAnimation);
+        handleScrollAnimation();
+    });
+</script>

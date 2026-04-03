@@ -1,0 +1,31 @@
+{% if campaign_alerts %}
+<div class="campaign-alert container-lg mt-4" data-reveal>
+  <div class="campaign-alert__inner">
+    <div class="campaign-alert__icon" aria-hidden="true">🩺</div>
+    <div class="campaign-alert__content">
+      <p class="campaign-alert__eyebrow mb-1">Campañas activas</p>
+      <h3 class="campaign-alert__title mb-2">Aprovecha las jornadas en curso del MINSA</h3>
+      <div class="campaign-alert__grid">
+        {% for campaign in campaign_alerts %}
+        <div class="campaign-alert__item">
+          <p class="campaign-alert__item-title mb-1">{{ campaign.title }}</p>
+          <p class="campaign-alert__item-meta mb-1">
+            <span class="text-emphasis">{{ campaign.start_date }}</span> — {{ campaign.end_date }}
+            {% if campaign.municipality %} · {{ campaign.municipality }}{% endif %}
+          </p>
+          <p class="campaign-alert__item-summary mb-2">{{ campaign.summary }}</p>
+          <div class="d-flex flex-wrap gap-2">
+            {% if campaign.registration_url %}
+            <a class="btn btn-brand btn-sm" href="{{ campaign.registration_url }}" target="_blank" rel="noopener noreferrer">Inscribirme</a>
+            {% endif %}
+            {% if campaign.reference_url %}
+            <a class="btn btn-outline-brand btn-sm" href="{{ campaign.reference_url }}" target="_blank" rel="noopener noreferrer">Ver detalles</a>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}

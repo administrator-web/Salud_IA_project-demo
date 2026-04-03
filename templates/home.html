@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Salud IA | Inicio{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-light pb-12 pt-8 sm:pb-14 sm:pt-14">
+  <div
+    class="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/20 blur-3xl">
+  </div>
+  <div class="pointer-events-none absolute -bottom-28 right-0 h-72 w-72 rounded-full bg-secondary/20 blur-3xl"></div>
+
+  <div class="mx-auto grid max-w-7xl gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <article class="animate-rise lg:col-span-7 rounded-[2rem] border border-primary/10 bg-white p-7 shadow-sm sm:p-8">
+      <p
+        class="inline-flex rounded-full border border-secondary/20 bg-secondary/10 px-4 py-1 text-xs font-bold uppercase tracking-wide text-secondary">
+        Sistema de Salud Familiar y Comunitario - Nicaragua
+      </p>
+
+      <h1 class="mt-4 text-2xl font-black leading-tight text-slate-900 sm:text-3xl md:text-4xl capitalize">
+        <span class="text-primary">Salud IA:</span> al servicio de la salud familiar y comunitaria.
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-sm text-slate-600 sm:text-base">
+        Plataforma digital aliada al <a href="https://www.minsa.gob.ni/" target="_blank" rel="noopener noreferrer"
+          class="font-bold text-secondary underline decoration-secondary/40 hover:text-secondary/80 transition-colors">Ministerio
+          de Salud (MINSA)</a> para fortalecer el modelo MOSAFC con triage preventivo,
+        seguimiento comunitario y acceso a servicios de salud en todo el territorio nacional.
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="{% url 'register' %}"
+          class="shimmer w-full rounded-xl bg-primary px-6 py-3 text-center text-sm font-bold text-white shadow-sm transition hover:opacity-90 hover:-translate-y-0.5 sm:w-auto">
+          Crear Expediente
+        </a>
+        <a href="{% url 'chat' %}"
+          class="w-full rounded-xl border border-secondary/30 bg-secondary/10 px-6 py-3 text-center text-sm font-bold text-secondary transition hover:bg-secondary/20 hover:-translate-y-0.5 sm:w-auto">
+          Probar Mosafc IA
+        </a>
+      </div>
+
+      <div class="mt-7 grid gap-3 sm:grid-cols-3">
+        <div
+          class="rounded-2xl border border-slate-200 bg-light p-4 text-center transition-all hover:border-primary/30 hover:shadow-sm">
+          <p class="text-3xl font-black text-primary">77</p>
+          <p class="text-xs font-semibold text-slate-600">Hospitales</p>
+        </div>
+        <div
+          class="rounded-2xl border border-slate-200 bg-light p-4 text-center transition-all hover:border-secondary/30 hover:shadow-sm">
+          <p class="text-3xl font-black text-secondary">173</p>
+          <p class="text-xs font-semibold text-slate-600">Centros de Salud</p>
+        </div>
+        <div
+          class="rounded-2xl border border-slate-200 bg-light p-4 text-center transition-all hover:border-success/30 hover:shadow-sm">
+          <p class="text-3xl font-black text-success">24/7</p>
+          <p class="text-xs font-semibold text-slate-600">Atención preventiva</p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="animate-rise lg:col-span-5 space-y-4">
+      <a href="https://www.minsa.gob.ni/" target="_blank" rel="noopener noreferrer"
+        class="group relative block overflow-hidden rounded-[2rem] border border-slate-200 shadow-sm transition-all hover:shadow-md hover:border-secondary/30">
+        <img src="{% static 'img/slide30.jpg' %}" alt="Red nacional de salud Nicaragua"
+          class="h-64 w-full object-cover sm:h-72 transition-transform duration-700 group-hover:scale-105">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/10"></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+          <p class="text-xs font-bold uppercase tracking-wide text-secondary flex items-center gap-1">
+            Infraestructura nacional
+            <svg class="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </p>
+          <h2 class="mt-1 text-xl font-black">Cobertura territorial pública</h2>
+          <p class="mt-1 text-sm text-white/85">Modelo comunitario con enfoque familiar y preventivo.</p>
+        </div>
+      </a>
+
+      <div class="grid items-start gap-4 md:grid-cols-2">
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="relative h-52 md:h-44">
+            <img src="{% static 'img/slide11.jpg' %}" alt="Brigadas y atención comunitaria"
+              class="h-full w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"></div>
+            <p
+              class="absolute bottom-3 left-3 rounded-lg bg-slate-900/50 px-2 py-1 text-xs font-bold text-white backdrop-blur-sm">
+              Brigadas de salud</p>
+          </div>
+        </article>
+
+        <article
+          class="flex min-h-[13rem] flex-col justify-center rounded-2xl border border-secondary/20 bg-white p-5 shadow-sm md:h-44 md:min-h-0">
+          <h3 class="text-lg font-extrabold text-slate-900 leading-tight">Alertas de Salud</h3>
+          <p class="mt-1 text-xs text-slate-500">Recibe notificaciones de ferias locales.</p>
+          <form class="mt-3 grid gap-2" method="get" action="{% url 'register' %}">
+            <input type="text" name="n" placeholder="Tu nombre"
+              class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-sm outline-none ring-primary/20 focus:ring-2"
+              required>
+            <button type="submit"
+              class="w-full rounded-xl bg-success px-4 py-2 text-sm font-bold text-white transition hover:opacity-90">Unirme
+              ahora</button>
+          </form>
+        </article>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="mx-auto mt-2 max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="grid gap-5 md:grid-cols-3 md:auto-rows-[11rem]">
+    <article
+      class="group rounded-[2rem] border border-primary/10 bg-white p-5 shadow-sm transition-all hover:shadow-md hover:-translate-y-1 sm:p-6 md:row-span-2">
+      <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      </div>
+      <p class="text-xs font-bold uppercase tracking-wide text-primary">Triage Digital</p>
+      <h3 class="mt-2 text-2xl font-extrabold text-slate-900 leading-tight">Evaluación inicial con enfoque preventivo
+      </h3>
+      <p class="mt-2 text-sm text-slate-600">Clasificación temprana de consultas y priorización de orientación
+        comunitaria antes de asistir al centro médico.</p>
+    </article>
+
+    <article
+      class="group rounded-[2rem] border border-secondary/10 bg-white p-5 shadow-sm transition-all hover:shadow-md hover:-translate-y-1 sm:p-6">
+      <div class="mb-2 flex justify-between items-start">
+        <p class="text-xs font-bold uppercase tracking-wide text-secondary">Bienestar Personalizado</p>
+        <svg class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="mt-1 text-xl font-extrabold text-slate-900">Nutrición y hábitos</h3>
+      <p class="mt-1 text-sm text-slate-600">Recomendaciones adaptadas para familias, jóvenes y adultos mayores.</p>
+    </article>
+
+    <article
+      class="group flex flex-col justify-between rounded-[2rem] border border-primary/10 bg-white p-5 shadow-sm transition-all hover:shadow-md hover:-translate-y-1 sm:p-6 md:row-span-2">
+      <div>
+        <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <p class="text-xs font-bold uppercase tracking-wide text-primary">Geolocalización Médica</p>
+        <h3 class="mt-2 text-2xl font-extrabold text-slate-900 leading-tight">Centros de salud cercanos</h3>
+        <p class="mt-2 text-sm text-slate-600">Ubica hospitales y puestos médicos por municipio con soporte API Ready y
+          mapas en tiempo real.</p>
+      </div>
+      <a href="{% url 'mapa' %}"
+        class="mt-4 inline-flex items-center justify-center w-max rounded-xl bg-secondary/10 px-4 py-2 text-sm font-semibold text-secondary transition hover:bg-secondary hover:text-white">
+        Ver cobertura territorial
+      </a>
+    </article>
+
+    <article
+      class="group rounded-[2rem] border border-success/20 bg-success/5 p-5 shadow-sm transition-all hover:shadow-md hover:-translate-y-1 sm:p-6">
+      <div class="mb-2 flex justify-between items-start">
+        <p class="text-xs font-bold uppercase tracking-wide text-success">Seguimiento activo</p>
+        <svg class="h-6 w-6 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+      </div>
+      <h3 class="mt-1 text-xl font-extrabold text-slate-900">Panel de salud</h3>
+      <p class="mt-1 text-sm text-slate-600">Registra hidratación, sueño y estado de ánimo.</p>
+    </article>
+  </div>
+</section>
+
+<section class="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+    <div>
+      <h2 class="text-2xl font-black text-slate-900">Estrategias y Campañas Nacionales</h2>
+      <p class="mt-1 text-sm text-slate-600">Esfuerzos impulsados por el Ministerio de Salud para la población.</p>
+    </div>
+    <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer"
+      class="group inline-flex items-center gap-1 text-sm font-bold text-secondary hover:text-secondary/80">
+      Ver portal oficial
+      <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </a>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-4">
+    <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer"
+      class="group relative overflow-hidden rounded-[2rem] border border-slate-200 shadow-sm transition-all hover:shadow-lg hover:-translate-y-1 hover:border-secondary/30">
+      <img src="{% static 'img/slide12.jpg' %}" alt="Escuelas Saludables"
+        class="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-56">
+      <div class="absolute inset-0 bg-gradient-to-t from-white/95 via-white/55 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 border-t border-white/70 bg-white/85 p-5 backdrop-blur-md">
+        <p class="text-xs font-bold uppercase tracking-wide text-secondary flex items-center gap-1">
+          MINSA Oficial
+          <svg class="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </p>
+        <h3 class="mt-1 text-lg font-extrabold leading-tight text-slate-900">Escuelas Saludables</h3>
+      </div>
+    </a>
+
+    <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer"
+      class="group relative overflow-hidden rounded-[2rem] border border-slate-200 shadow-sm transition-all hover:shadow-lg hover:-translate-y-1 hover:border-secondary/30">
+      <img src="{% static 'img/slide19.jpeg' %}" alt="Juventud"
+        class="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-56">
+      <div class="absolute inset-0 bg-gradient-to-t from-white/95 via-white/55 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 border-t border-white/70 bg-white/85 p-5 backdrop-blur-md">
+        <p class="text-xs font-bold uppercase tracking-wide text-secondary flex items-center gap-1">
+          MINSA Oficial
+          <svg class="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </p>
+        <h3 class="mt-1 text-lg font-extrabold leading-tight text-slate-900">Juventud Divino Tesoro</h3>
+      </div>
+    </a>
+
+    <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer"
+      class="group relative overflow-hidden rounded-[2rem] border border-slate-200 shadow-sm transition-all hover:shadow-lg hover:-translate-y-1 hover:border-secondary/30">
+      <img src="{% static 'img/slide13.png' %}" alt="Adultos Mayores"
+        class="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-56">
+      <div class="absolute inset-0 bg-gradient-to-t from-white/95 via-white/55 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 border-t border-white/70 bg-white/85 p-5 backdrop-blur-md">
+        <p class="text-xs font-bold uppercase tracking-wide text-secondary flex items-center gap-1">
+          MINSA Oficial
+          <svg class="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </p>
+        <h3 class="mt-1 text-lg font-extrabold leading-tight text-slate-900">Adultos Mayores</h3>
+      </div>
+    </a>
+
+    <a href="https://www.minsa.gob.ni/centro-de-medios/campanas" target="_blank" rel="noopener noreferrer"
+      class="group relative overflow-hidden rounded-[2rem] border border-slate-200 shadow-sm transition-all hover:shadow-lg hover:-translate-y-1 hover:border-secondary/30">
+      <img src="{% static 'img/slide11.jpg' %}" alt="Mujeres Saludables"
+        class="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-56">
+      <div class="absolute inset-0 bg-gradient-to-t from-white/95 via-white/55 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 border-t border-white/70 bg-white/85 p-5 backdrop-blur-md">
+        <p class="text-xs font-bold uppercase tracking-wide text-secondary flex items-center gap-1">
+          MINSA Oficial
+          <svg class="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </p>
+        <h3 class="mt-1 text-lg font-extrabold leading-tight text-slate-900">Mujeres Saludables</h3>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="relative overflow-hidden rounded-[2.5rem] border border-primary/10 bg-slate-900 px-7 py-10 shadow-xl">
+    <img src="{% static 'img/slide30.jpg' %}" alt="Infraestructura"
+      class="absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity">
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-slate-900/40"></div>
+    <div class="relative grid gap-6 md:grid-cols-3 md:items-center">
+      <div class="md:col-span-2">
+        <p class="text-xs font-bold uppercase tracking-widest text-secondary">Infraestructura Nacional</p>
+        <h2 class="mt-2 text-3xl font-black text-white sm:text-4xl">Red pública de atención en expansión permanente</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-4 text-center">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-md transition hover:bg-white/10">
+          <p class="text-4xl font-black text-secondary">77</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-white/80">Hospitales</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-md transition hover:bg-white/10">
+          <p class="text-4xl font-black text-secondary">173</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-white/80">Centros de Salud</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto mb-16 mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="relative overflow-hidden rounded-[2.5rem] bg-secondary px-5 py-8 text-white shadow-lg sm:px-8 sm:py-10">
+    <img src="{% static 'img/fondo.png' %}" alt="" aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover opacity-25">
+    <div class="absolute inset-0 bg-secondary/80"></div>
+    <div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-white/80">Atención Inmediata</p>
+        <h2 class="mt-2 text-3xl font-black">Líneas de emergencia activas 24/7</h2>
+        <p class="mt-2 text-sm text-white/90 leading-relaxed">En situaciones urgentes, comunícate de inmediato a los
+          canales oficiales o revisa el directorio nacional para contactar a tu centro de salud más cercano.</p>
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href="tel:132"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-black text-secondary shadow-md transition hover:scale-105 hover:bg-light sm:w-auto">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          SOS 132
+        </a>
+        <a href="tel:102"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-white/50 bg-white/10 px-6 py-3.5 text-sm font-black text-white backdrop-blur-sm transition hover:bg-white/20 hover:border-white sm:w-auto">
+          Línea 102
+        </a>
+        <a href="https://www.minsa.gob.ni/directorio-telefonico" target="_blank" rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900/30 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-slate-900/50 sm:w-auto">
+          Directorio MINSA
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

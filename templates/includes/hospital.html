@@ -1,0 +1,76 @@
+<section class="page">
+    <div class="container">
+        <div class="card" style="position: relative; overflow: hidden;">
+            <div style="position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1470&q=80'); background-size:cover; background-position:center;"></div>
+            <div style="position:absolute; inset:0; background: rgba(17,24,39,0.68);"></div>
+
+            <div class="card-body" style="position: relative; padding: 2.25rem 1.5rem; color: #fff;">
+                <div style="max-width: 70ch;">
+                    <div style="color: rgba(255,255,255,0.85); font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.85rem;">
+                        Red de Servicio Pública
+                    </div>
+                    <h2 style="margin-top: 0.6rem; font-size: 2rem; line-height: 1.15; font-weight: 900; letter-spacing: -0.02em;">
+                        Garantizamos el acceso universal a la salud
+                    </h2>
+                </div>
+
+                <div class="grid grid-3" style="margin-top: 1.25rem;">
+                    <div class="card" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); box-shadow: none;">
+                        <div class="card-body" style="padding: 1rem;">
+                            <div class="contador" data-valor="77" style="font-size: 1.9rem; font-weight: 900; color: var(--salud-primary);">0</div>
+                            <div style="color: rgba(255,255,255,0.85);">Hospitales</div>
+                        </div>
+                    </div>
+                    <div class="card" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); box-shadow: none;">
+                        <div class="card-body" style="padding: 1rem;">
+                            <div class="contador" data-valor="173" style="font-size: 1.9rem; font-weight: 900; color: var(--salud-primary);">0</div>
+                            <div style="color: rgba(255,255,255,0.85);">Centros de Salud</div>
+                        </div>
+                    </div>
+                    <div class="card" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); box-shadow: none;">
+                        <div class="card-body" style="padding: 1rem;">
+                            <div class="contador" data-valor="1432" style="font-size: 1.9rem; font-weight: 900; color: var(--salud-primary);">0</div>
+                            <div style="color: rgba(255,255,255,0.85);">Puestos de Salud</div>
+                        </div>
+                    </div>
+                    <div class="card" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); box-shadow: none;">
+                        <div class="card-body" style="padding: 1rem;">
+                            <div class="contador" data-valor="178" style="font-size: 1.9rem; font-weight: 900; color: var(--salud-primary);">0</div>
+                            <div style="color: rgba(255,255,255,0.85);">Casas Maternas (2,403 camas)</div>
+                        </div>
+                    </div>
+                    <div class="card" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); box-shadow: none;">
+                        <div class="card-body" style="padding: 1rem;">
+                            <div class="contador" data-valor="101" style="font-size: 1.9rem; font-weight: 900; color: var(--salud-primary);">0</div>
+                            <div style="color: rgba(255,255,255,0.85);">Casas para necesidades especiales</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const counters = document.querySelectorAll('.contador');
+        counters.forEach(counter => {
+            const finalValue = parseInt(counter.dataset.valor, 10);
+            if (!Number.isFinite(finalValue)) return;
+            let current = 0;
+            const increment = finalValue / 200;
+
+            const updateCounter = () => {
+                current += increment;
+                if (current < finalValue) {
+                    counter.textContent = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent = finalValue.toLocaleString();
+                }
+            };
+
+            updateCounter();
+        });
+    });
+</script>

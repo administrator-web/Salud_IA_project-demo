@@ -1,0 +1,13 @@
+{
+  "name": "salud-ia",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tailwindcss -i ./assets/styles.css -o ./static/css/styles.css --watch",
+    "build": "tailwindcss -i ./assets/styles.css -o ./static/css/styles.css --minify"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.0.0",
+    "postcss": "^8.0.0",
+    "tailwindcss": "^4.1.13"
+  }
+}

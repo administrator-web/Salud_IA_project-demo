@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="page">
+  <div class="container">
+    <div class="page-hero">
+      <div class="page-hero-card">
+        <h1 class="page-title">Contacto</h1>
+        <p class="page-subtitle">Estamos para ayudarte. Escríbenos o visítanos.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top: 1.25rem; align-items: start;">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="text-xl font-bold" style="margin: 0;">Información</h2>
+          <p class="text-gray-600" style="margin-top: 0.5rem;">
+            Canales oficiales de atención y ubicación.
+          </p>
+
+          <div style="margin-top: 1rem; display: grid; gap: 0.75rem;">
+            <div>
+              <div class="text-gray-500 text-sm">Dirección</div>
+              <div class="font-semibold">Costado Oeste Colonia Primero de Mayo, Managua</div>
+            </div>
+            <div>
+              <div class="text-gray-500 text-sm">PBX</div>
+              <a class="font-semibold" href="tel:+50522647630">(505) 2264-7630</a>
+            </div>
+            <div>
+              <div class="text-gray-500 text-sm">Móvil</div>
+              <a class="font-semibold" href="tel:+50575170700">(505) 7517-0700</a>
+            </div>
+            <div>
+              <div class="text-gray-500 text-sm">Sector postal</div>
+              <div class="font-semibold">15AB</div>
+            </div>
+            <div>
+              <div class="text-gray-500 text-sm">Apartado postal</div>
+              <div class="font-semibold">107</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a class="btn btn-primary" href="https://wa.me/50575170700?text=Hola,%20quiero%20más%20información" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-secondary" href="tel:+50575170700">Llamar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <iframe class="w-full h-96"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.9714406864778!2d-86.04581879999999!3d11.976478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f7409606866687d%3A0xef8769581c10985c!2sEl%20Aguacate!5e0!3m2!1ses-419!2sni!4v1759108637304!5m2!1ses-419!2sni"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

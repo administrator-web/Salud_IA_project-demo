@@ -1,0 +1,96 @@
+{% load static %}
+
+<!-- Carrusel Salud -->
+<div class="relative w-full h-[85vh] md:h-[90vh] lg:h-screen">
+    <div class="swiper saludSwiper h-full">
+        <div class="swiper-wrapper">
+
+            <!-- Slide 1 -->
+            <div class="swiper-slide relative flex items-center justify-start">
+                <img src="{% static 'img/slide8.jpg' %}" alt="Salud Comunitaria"
+                    class="absolute inset-0 w-full h-full object-cover">
+                <!-- Overlay lateral -->
+                <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
+
+                <div class="relative z-10 text-left text-white px-8 md:px-16 max-w-xl">
+                    <img src="{% static 'img/logo.png' %}" class="w-20 mb-6 drop-shadow-xl" alt="Logo Salud">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                        Modelo de Salud Familiar y Comunitario
+                    </h2>
+                    <p class="text-base md:text-lg mb-6 leading-relaxed text-gray-100">
+                        Fortaleciendo la participación ciudadana con énfasis en promoción y prevención.
+                    </p>
+                    <a href="https://www.minsa.gob.ni/" target="_blank" rel="noopener noreferrer"
+                        class="inline-block bg-[#0099CC] hover:bg-[#00A884] text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">
+                        Leer Más
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide relative flex items-center justify-start">
+                <img src="{% static 'img/slide9.jpg' %}" alt="Mapa Nacional de la Salud"
+                    class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
+
+                <div class="relative z-10 text-left text-white px-8 md:px-16 max-w-xl">
+                    <img src="{% static 'img/logo.png' %}" class="w-20 mb-6 drop-shadow-xl" alt="Mapa Salud">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                        Mapa Nacional de la Salud
+                    </h2>
+                    <p class="text-base md:text-lg mb-6 leading-relaxed text-gray-100">
+                        Datos estadísticos de mortalidad, desnutrición, atenciones ambulatorias, cirugías y más.
+                    </p>
+                    <a href="https://mapasalud.minsa.gob.ni/" target="_blank" rel="noopener noreferrer"
+                        class="inline-block bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">
+                        Leer Más
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="swiper-slide relative flex items-center justify-start">
+                <img src="{% static 'img/slide10.jpg' %}" alt="Alimentación Saludable"
+                    class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
+
+                <div class="relative z-10 text-left text-white px-8 md:px-16 max-w-xl">
+                    <img src="{% static 'img/logo.png' %}" class="w-20 mb-6 drop-shadow-xl"
+                        alt="Alimentación Saludable">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                        Alimentación Saludable
+                    </h2>
+                    <p class="text-base md:text-lg mb-6 leading-relaxed text-gray-100">
+                        Promoviendo hábitos de nutrición que fortalecen la salud comunitaria.
+                    </p>
+                    <a href="#alimentacion"
+                        class="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">
+                        Ver Más
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controles -->
+        <div class="swiper-button-next !text-white"></div>
+        <div class="swiper-button-prev !text-white"></div>
+        <div class="swiper-pagination !bottom-6"></div>
+    </div>
+</div>
+
+<!-- SwiperJS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+    const saludSwiper = new Swiper(".saludSwiper", {
+        loop: true,
+        autoplay: { delay: 5000, disableOnInteraction: false },
+        pagination: { el: ".swiper-pagination", clickable: true },
+        navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+        effect: "fade",
+        speed: 1000
+    });
+</script>
+

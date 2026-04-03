@@ -1,0 +1,33 @@
+<section class="page">
+    <div class="container">
+        <div class="page-hero">
+            <div class="page-hero-card">
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between;">
+                    <div>
+                        <h2 class="page-title" style="font-size: 1.6rem;">Ferias de Salud</h2>
+                        <p class="page-subtitle">Consulta fechas y lugares de ferias comunitarias.</p>
+                    </div>
+                    <a class="btn btn-primary btn-sm" href="{% url 'ferias' %}">Ver todas</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: 1.25rem;">
+            <div class="card">
+                <div class="card-body">
+                    <div style="font-weight: 900;">Masatepe</div>
+                    <div style="color: var(--salud-muted); margin-top: 0.35rem;">Septiembre / Octubre</div>
+                    <div style="margin-top: 0.85rem;">Revisa el calendario completo y ubica la jornada más cercana.</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div style="font-weight: 900;">Actividades</div>
+                    <div style="color: var(--salud-muted); margin-top: 0.35rem;">Prevención, promoción y atención</div>
+                    <div style="margin-top: 0.85rem;">Encuentra puntos de atención y recomendaciones para tu familia.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

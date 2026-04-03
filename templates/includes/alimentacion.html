@@ -1,0 +1,81 @@
+<!-- Bloque: Hábitos de Alimentación Saludable (versión institucional) -->
+<section class="bg-gray-100 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+
+            <!-- Columna izquierda: contenido textual -->
+            <div class="opacity-0 translate-y-6 transition-all duration-1000 scroll-reveal">
+                <h2 class="text-4xl font-extrabold text-gray-800 mb-4">
+                    Hábitos de Alimentación para una Vida Saludable
+                </h2>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    Promovemos una alimentación equilibrada
+                    como pilar fundamental para prevenir enfermedades y mejorar la calidad de vida.
+                    Adoptar buenos hábitos alimenticios es clave para mantener un peso saludable,
+                    fortalecer el sistema inmunológico y aumentar la energía diaria.
+                </p>
+
+                <ul class="space-y-3 mb-6 text-gray-700">
+                    <li class="flex items-start">
+                        <span class="text-green-600 font-bold mr-2">✔</span>
+                        Aumenta el consumo de frutas, verduras y cereales integrales.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-600 font-bold mr-2">✔</span>
+                        Limita alimentos ultraprocesados y bebidas azucaradas.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-600 font-bold mr-2">✔</span>
+                        Mantén una correcta hidratación a lo largo del día.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-600 font-bold mr-2">✔</span>
+                        Establece horarios regulares para tus comidas.
+                    </li>
+                </ul>
+
+                <!-- Botón con link a fuente confiable -->
+                <a href="https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet" target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-block bg-[#0099CC] hover:bg-[#00A884] text-white font-medium py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                    Más información
+                </a>
+            </div>
+
+            <!-- Columna derecha: imagen ilustrativa -->
+            <div class="opacity-0 translate-y-6 transition-all duration-1000 scroll-reveal">
+                <img src="/static/img/slide10.jpg" alt="Alimentación saludable"
+                    class="rounded-xl shadow-lg w-full object-cover">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    // Animación suave al hacer scroll
+    document.addEventListener('DOMContentLoaded', function () {
+        const scrollElements = document.querySelectorAll('.scroll-reveal');
+
+        const elementInView = (el, offset = 0) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+        };
+
+        const displayScrollElement = (el) => {
+            el.classList.remove('opacity-0', 'translate-y-6');
+            el.classList.add('opacity-100', 'translate-y-0');
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach(el => {
+                if (elementInView(el, 100)) {
+                    displayScrollElement(el);
+                }
+            })
+        }
+
+        window.addEventListener('scroll', handleScrollAnimation);
+        handleScrollAnimation(); // Para que los elementos ya visibles al cargar se animen
+    });
+</script>

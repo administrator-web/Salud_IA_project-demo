@@ -1,0 +1,51 @@
+{% load static %}
+<!-- Sección: Galería de imágenes como carrusel -->
+<section class="bg-gray-800 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-2xl font-bold text-white mb-8 text-center">Galería de Campañas</h2>
+
+        <!-- Carrusel horizontal -->
+        <div
+            class="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-thin scrollbar-thumb-emerald-500 scrollbar-track-gray-700">
+
+            <div class="snap-start flex-shrink-0 w-64 md:w-80">
+                <img src="/static/img/slide20.jpeg" class="h-64 w-full object-cover rounded-lg shadow-md"
+                    alt="Campaña 5">
+            </div>
+
+            <div class="snap-start flex-shrink-0 w-64 md:w-80">
+                <img src="/static/img/slide21.jpeg" class="h-64 w-full object-cover rounded-lg shadow-md"
+                    alt="Campaña 6">
+            </div>
+
+            <div class="snap-start flex-shrink-0 w-64 md:w-80">
+                <img src="/static/img/slide22.jpeg" class="h-64 w-full object-cover rounded-lg shadow-md"
+                    alt="Campaña 7">
+            </div>
+
+            <div class="snap-start flex-shrink-0 w-64 md:w-80">
+                <img src="/static/img/slide24.jpeg" class="h-64 w-full object-cover rounded-lg shadow-md"
+                    alt="Campaña 9">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Scrollbar estilizado para Tailwind */
+    .scrollbar-thin::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: #10B981;
+        border-radius: 9999px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background-color: #374151;
+        border-radius: 9999px;
+    }
+</style>
+

@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Crear Expediente | Salud IA{% endblock %}
+
+{% block content %}
+<section class="min-h-[calc(100vh-5rem)] flex bg-white">
+  
+  <div class="flex w-full flex-col justify-center px-4 py-8 sm:px-6 lg:w-1/2 lg:px-12 xl:px-16 overflow-y-auto">
+    <div class="mx-auto w-full max-w-lg">
+      
+      <header class="mb-6">
+        <p class="inline-flex rounded-full border border-secondary/20 bg-secondary/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-secondary">Registro Seguro</p>
+        <h1 class="mt-3 text-3xl font-black text-slate-900">Crear Expediente Digital</h1>
+        <p class="mt-2 text-sm text-slate-600">Completa tus datos para comenzar tu seguimiento preventivo en Salud IA.</p>
+      </header>
+
+      <form method="post" class="space-y-6 [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-slate-200 [&_input]:px-4 [&_input]:py-2.5 [&_input]:text-sm [&_input]:text-slate-900 [&_input]:bg-white [&_input]:transition-all focus:[&_input]:border-primary focus:[&_input]:outline-none focus:[&_input]:ring-4 focus:[&_input]:ring-primary/10 [&_select]:w-full [&_select]:rounded-xl [&_select]:border [&_select]:border-slate-200 [&_select]:px-4 [&_select]:py-2.5 [&_select]:text-sm [&_select]:text-slate-900 [&_select]:bg-white [&_select]:transition-all focus:[&_select]:border-primary focus:[&_select]:outline-none focus:[&_select]:ring-4 focus:[&_select]:ring-primary/10 [&_textarea]:w-full [&_textarea]:rounded-xl [&_textarea]:border [&_textarea]:border-slate-200 [&_textarea]:px-4 [&_textarea]:py-2.5 [&_textarea]:text-sm [&_textarea]:text-slate-900 [&_textarea]:bg-white [&_textarea]:transition-all focus:[&_textarea]:border-primary focus:[&_textarea]:outline-none focus:[&_textarea]:ring-4 focus:[&_textarea]:ring-primary/10">
+        {% csrf_token %}
+
+        {% if user_form.non_field_errors or profile_form.non_field_errors %}
+        <div class="rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-danger flex items-start gap-2">
+            <svg class="h-5 w-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div>
+              {{ user_form.non_field_errors|join:", " }}
+              {{ profile_form.non_field_errors|join:", " }}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="rounded-[2rem] border border-slate-100 bg-slate-50 p-5 shadow-sm sm:p-6">
+          <h2 class="text-sm font-bold uppercase tracking-wide text-primary border-b border-slate-200 pb-2 mb-4">1. Credenciales de Acceso</h2>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.cedula.id_for_label }}">Cédula de Identidad</label>
+                {{ profile_form.cedula }}
+                {% if profile_form.cedula.errors %}<p class="mt-1 text-xs font-medium text-danger">{{ profile_form.cedula.errors|join:", " }}</p>{% endif %}
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ user_form.username.id_for_label }}">Usuario</label>
+                {{ user_form.username }}
+                {% if user_form.username.errors %}<p class="mt-1 text-xs font-medium text-danger">{{ user_form.username.errors|join:", " }}</p>{% endif %}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ user_form.first_name.id_for_label }}">Nombres</label>
+                {{ user_form.first_name }}
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ user_form.last_name.id_for_label }}">Apellidos</label>
+                {{ user_form.last_name }}
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ user_form.email.id_for_label }}">Correo electrónico</label>
+              {{ user_form.email }}
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 rounded-xl bg-white p-4 border border-slate-200 shadow-sm">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-sm font-semibold text-slate-700" for="{{ user_form.password.id_for_label }}">Contraseña</label>
+                  <button type="button" id="btn-generar-pass" class="text-[10px] font-bold uppercase tracking-wider text-primary hover:text-primary/80 flex items-center gap-1 transition-colors bg-primary/10 px-2 py-1 rounded-md">
+                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    Generar
+                  </button>
+                </div>
+                {{ user_form.password }}
+                
+                <ul id="password-rules" class="mt-2 space-y-1 text-xs text-slate-500">
+                  <li id="rule-length" class="flex items-center gap-1.5 transition-colors"><div class="w-1.5 h-1.5 rounded-full bg-slate-300 rule-dot"></div>Mínimo 8 caracteres</li>
+                  <li id="rule-number" class="flex items-center gap-1.5 transition-colors"><div class="w-1.5 h-1.5 rounded-full bg-slate-300 rule-dot"></div>Al menos un número</li>
+                  <li id="rule-upper" class="flex items-center gap-1.5 transition-colors"><div class="w-1.5 h-1.5 rounded-full bg-slate-300 rule-dot"></div>Al menos una mayúscula</li>
+                </ul>
+              </div>
+              
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ user_form.password2.id_for_label }}">Repite la contraseña</label>
+                {{ user_form.password2 }}
+                <p id="match-msg" class="mt-2 text-xs font-semibold hidden">Las contraseñas coinciden</p>
+              </div>
+            </div>
+            </div>
+        </div>
+
+        <div class="rounded-[2rem] border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-2 mb-4">
+            <h2 class="text-sm font-bold uppercase tracking-wide text-secondary">2. Perfil Clínico Inicial</h2>
+            <span class="rounded-full bg-light px-3 py-1 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Opcional</span>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.silais.id_for_label }}">Centro de Salud / SILAIS</label>
+                {{ profile_form.silais }}
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.tipo_sangre.id_for_label }}">Tipo de Sangre</label>
+                {{ profile_form.tipo_sangre }}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.genero.id_for_label }}">Género</label>
+                {{ profile_form.genero }}
+                {% if profile_form.genero.errors %}<p class="mt-1 text-xs font-medium text-danger">{{ profile_form.genero.errors|join:", " }}</p>{% endif %}
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.municipio.id_for_label }}">Municipio</label>
+                {{ profile_form.municipio }}
+                {% if profile_form.municipio.errors %}<p class="mt-1 text-xs font-medium text-danger">{{ profile_form.municipio.errors|join:", " }}</p>{% endif %}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.telefono.id_for_label }}">Teléfono personal</label>
+                {{ profile_form.telefono }}
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.fecha_nac.id_for_label }}">Fecha de nacimiento</label>
+                {{ profile_form.fecha_nac }}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.peso.id_for_label }}">Peso (kg)</label>
+                {{ profile_form.peso }}
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.altura.id_for_label }}">Altura (cm)</label>
+                {{ profile_form.altura }}
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="{{ profile_form.direccion.id_for_label }}">Dirección Exacta (Domicilio)</label>
+              {{ profile_form.direccion }}
+            </div>
+            
+            <p class="text-xs text-slate-500 bg-slate-50 p-3 rounded-lg mt-2">Nota: Podrás añadir tus hábitos de vida (tabaquismo, ejercicio), alergias y condiciones crónicas desde tu panel de usuario una vez creada la cuenta.</p>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-submit" class="w-full rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90 flex justify-center items-center gap-2">
+          Crear Expediente
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="relative hidden flex-1 lg:block w-1/2">
+    <img src="{% static 'img/slide12.jpg' %}" alt="Salud IA" class="absolute inset-0 h-full w-full object-cover">
+    <div class="absolute inset-0 bg-primary/80 mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+    
+    <div class="absolute bottom-12 left-12 max-w-lg rounded-3xl border border-white/20 bg-white/10 p-8 text-white backdrop-blur-md">
+      <p class="text-xs font-bold uppercase tracking-widest text-secondary">Seguridad Nivel Médico</p>
+      <h2 class="mt-3 text-3xl font-black leading-tight">Tu información está cifrada y protegida.</h2>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Buscar los inputs generados por Django (Suelen tener id_password e id_password2 o similar)
+    // Buscamos por el atributo 'name' para no fallar
+    const passInput = document.querySelector('input[name="password"]');
+    const passConfirmInput = document.querySelector('input[name="password2"]');
+    
+    if (!passInput || !passConfirmInput) return; // Salir si no se encuentran
+    
+    const btnGenerar = document.getElementById('btn-generar-pass');
+    
+    // Reglas UI
+    const ruleLength = document.getElementById('rule-length');
+    const ruleNumber = document.getElementById('rule-number');
+    const ruleUpper = document.getElementById('rule-upper');
+    const matchMsg = document.getElementById('match-msg');
+
+    // Función para validar la contraseña en tiempo real
+    function validatePassword() {
+        const val = passInput.value;
+        
+        // 1. Longitud
+        toggleRule(ruleLength, val.length >= 8);
+        // 2. Número
+        toggleRule(ruleNumber, /[0-9]/.test(val));
+        // 3. Mayúscula
+        toggleRule(ruleUpper, /[A-Z]/.test(val));
+        
+        checkMatch();
+    }
+
+    function toggleRule(element, isValid) {
+        const dot = element.querySelector('.rule-dot');
+        if (isValid) {
+            element.classList.remove('text-slate-500');
+            element.classList.add('text-success');
+            dot.classList.remove('bg-slate-300');
+            dot.classList.add('bg-success');
+        } else {
+            element.classList.add('text-slate-500');
+            element.classList.remove('text-success');
+            dot.classList.add('bg-slate-300');
+            dot.classList.remove('bg-success');
+        }
+    }
+
+    // Verificar si coinciden
+    function checkMatch() {
+        if (passConfirmInput.value.length > 0) {
+            matchMsg.classList.remove('hidden');
+            if (passInput.value === passConfirmInput.value) {
+                matchMsg.textContent = "✓ Las contraseñas coinciden";
+                matchMsg.className = "mt-2 text-xs font-semibold text-success";
+            } else {
+                matchMsg.textContent = "✕ Las contraseñas no coinciden";
+                matchMsg.className = "mt-2 text-xs font-semibold text-danger";
+            }
+        } else {
+            matchMsg.classList.add('hidden');
+        }
+    }
+
+    // Event Listeners
+    passInput.addEventListener('input', validatePassword);
+    passConfirmInput.addEventListener('input', checkMatch);
+
+    // Generador de Contraseñas Seguras
+    btnGenerar.addEventListener('click', function() {
+        const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const lowercase = "abcdefghijklmnopqrstuvwxyz";
+        const numbers = "0123456789";
+        const symbols = "!@#$%^&*";
+        
+        let password = "";
+        // Asegurar al menos 1 de cada uno
+        password += uppercase[Math.floor(Math.random() * uppercase.length)];
+        password += lowercase[Math.floor(Math.random() * lowercase.length)];
+        password += numbers[Math.floor(Math.random() * numbers.length)];
+        password += symbols[Math.floor(Math.random() * symbols.length)];
+        
+        const allChars = uppercase + lowercase + numbers + symbols;
+        // Completar hasta 12 caracteres
+        for (let i = 0; i < 8; i++) {
+            password += allChars[Math.floor(Math.random() * allChars.length)];
+        }
+        
+        // Mezclar la contraseña
+        password = password.split('').sort(function(){return 0.5-Math.random()}).join('');
+        
+        // Insertar en los campos y hacerlos visibles temporalmente
+        passInput.type = "text";
+        passConfirmInput.type = "text";
+        passInput.value = password;
+        passConfirmInput.value = password;
+        
+        validatePassword();
+        
+        // Alertar al usuario
+        alert("Tu contraseña segura ha sido generada:\n\n" + password + "\n\nCópiala y guárdala en un lugar seguro. Los campos se ocultarán en 10 segundos.");
+        
+        // Ocultar los campos de nuevo después de 10 segundos
+        setTimeout(() => {
+            passInput.type = "password";
+            passConfirmInput.type = "password";
+        }, 10000);
+    });
+});
+</script>
+{% endblock %}
