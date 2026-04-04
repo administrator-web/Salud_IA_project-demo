@@ -1,120 +1,79 @@
-# Salud IA – Asistente Virtual para la Salud
+# Salud IA
 
-## 🏥 Temática
-Salud
+Plataforma web orientada a salud comunitaria con chatbot, ferias de salud, campañas y panel personal de métricas.
 
-## 🎯 Objetivo
-Plataforma web que permite interactuar con un asistente virtual para brindar información sobre cuidado de la salud, hábitos, rutinas de ejercicio, vacunación, signos de alerta y unidades de salud cercanas.
+## Funcionalidades principales
+- Chatbot con contexto de perfil del paciente.
+- Registro y perfil clínico con foto.
+- Panel de salud con métricas, laboratorio y gamificación.
+- Publicación de ferias con imágenes, edición/eliminación por propietario.
+- Galería visual de actividades.
 
-## 💡 Funcionalidades
-- Preclasificación de enfermedades.
-- Promoción de campañas e información de salud.
-- Calendario de ferias y jornadas de salud.
-- Programación de clínicas móviles.
-- Visualización de unidades de salud cercanas.
-- Chatbot inteligente para consultas interactivas.
+## Requisitos
+- Python 3.10+
+- Node.js (opcional, para tareas frontend)
+- Docker y Docker Compose (para entorno contenedorizado)
 
-## 🌐 Páginas principales
-1. **Inicio** – Bienvenida y resumen de servicios.
-2. **Campañas** – Cards con campañas activas y enlaces oficiales.
-3. **Ferias de Salud** – Calendario de eventos con fechas, municipios y lugares.
-4. **Contacto / Registro** – Formulario para crear cuenta y recibir recomendaciones personalizadas.
-
-## ⚙️ Instalación rápida
-# Clonar repositorio
-```bash
-git clone https://github.com/tu-usuario/salud-ia.git
-cd salud-ia
-```
-
-# Crear y activar entorno virtual
+## Ejecución local sin Docker
 ```bash
 python -m venv venv
-```
-
-# Windows (PowerShell)
-```powershell
+# Windows PowerShell
 .\venv\Scripts\Activate.ps1
-```
 
-# Windows (CMD)
-```bat
-venv\Scripts\activate.bat
-```
-# Linux/macOS
-```bash
-source venv/bin/activate
-```
-
-# Instalar dependencias de Python
-```bash
 pip install -r requirements.txt
-```
-
-# Instalar dependencias de Node.js (Tailwind)
-```bash
-npm install
-```
-
-# Migrar base de datos SQLite3 de Django
-```bash
 python manage.py migrate
-```
-
-# Ejecutar servidor
-```bash
 python manage.py runserver
 ```
 
-Abrir en el navegador: http://127.0.0.1:8000
+Abrir: http://127.0.0.1:8000
 
-### Configurar Groq (opcional para el chatbot IA)
-1. Crea una cuenta en [console.groq.com](https://console.groq.com/) y genera una API Key.
-2. Copia el archivo `.env.example` a `.env` y coloca tu clave (Windows PowerShell):
+## Ejecución con Docker (local)
+Archivos usados:
+- [Dockerfile](Dockerfile)
+- [docker-compose.yml](docker-compose.yml)
+- [.dockerignore](.dockerignore)
 
-```powershell
-Copy-Item .env.example .env
-(Get-Content .env) -replace '^GROQ_API_KEY=.*','GROQ_API_KEY=tu_api_key' | Set-Content .env
+Comandos:
+```bash
+docker compose up --build
 ```
 
-3. Alternativa: exportarla solo para la sesión actual (PowerShell):
+Aplicación: http://localhost:8000
 
-```powershell
-$env:GROQ_API_KEY = "tu_api_key"
+Servicios de Compose:
+- web: Django + Gunicorn (contenedor)
+- db: PostgreSQL 15 (contenedor)
+
+## Deploy en Render (Blueprint)
+Archivo usado:
+- [render.yaml](render.yaml)
+
+Render detectará automáticamente:
+- 1 web service en Docker
+- 1 base de datos PostgreSQL
+
+### Variables de entorno requeridas
+- SECRET_KEY
+- DEBUG=False
+- DATABASE_URL (inyectada por Render al vincular la DB)
+- ALLOWED_HOSTS (.onrender.com)
+- CSRF_TRUSTED_ORIGINS (https://tu-servicio.onrender.com)
+- GROQ_API_KEY (si usarás el chatbot IA)
+
+## Start Command en Render
+Como el servicio es Docker, el arranque real viene del [Dockerfile](Dockerfile) con Gunicorn:
+
+```bash
+gunicorn saludia.wsgi:application --bind 0.0.0.0:8000 --workers 3
 ```
 
-4. Reinicia `python manage.py runserver` para que el backend lea la variable y use el modelo `llama-3.1-8b-instant`.
+## Notas de configuración
+- No se modificó la lógica interna de archivos .py para Dockerizar.
+- Si en tu entorno faltara conexión dinámica a DB, valida que DATABASE_URL esté definida en Render.
 
-
-
-## 📂 Estructura del proyecto
-```
-salud-ia/
-├─ saludapp/           # Modelos, vistas, forms y admin
-├─ templates/          # Layout y páginas: home, campañas, ferias, contacto
-├─ static/             # CSS, JS, imágenes
-├─ db.sqlite3          # Base de datos SQLite3
-├─ manage.py
-├─ package.json
-├─ README.md
-└─ .gitignore
-```
-
-
-## 🧰 Tecnologías Utilizadas
-
-### Backend: Python, Django
-### Frontend: HTML, Tailwind CSS, JS
-### DB: db.sqlite3
-### Compilación CSS: Node.js, Tailwind
-
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=python,django,html,css,js,tailwind,sqlite,&perline=14" />
-  </a>
-</p>
-
-## Recursos
-### Django Docs
-### Tailwind CSS
-### MINSA Nicaragua
+## Dependencias relevantes para deploy
+Incluidas en [requirements.txt](requirements.txt):
+- gunicorn
+- psycopg2-binary
+- whitenoise
+- dj-database-url

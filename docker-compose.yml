@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: saludia
+      POSTGRES_USER: saludia_user
+      POSTGRES_PASSWORD: saludia_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saludia_user -d saludia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+      - media_data:/app/media
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DEBUG: "True"
+      SECRET_KEY: "change-me-in-production"
+      DATABASE_URL: "postgres://saludia_user:saludia_password@db:5432/saludia"
+      ALLOWED_HOSTS: "localhost,127.0.0.1"
+
+volumes:
+  postgres_data:
+  media_data:
