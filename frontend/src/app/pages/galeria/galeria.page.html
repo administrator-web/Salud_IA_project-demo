@@ -1,0 +1,168 @@
+<section class="relative overflow-hidden bg-gradient-to-b from-cyan-50 via-white to-emerald-50 py-12 sm:py-16">
+  <div class="pointer-events-none absolute -top-24 right-0 h-64 w-64 rounded-full bg-cyan-200/50 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-20 -left-10 h-72 w-72 rounded-full bg-emerald-200/45 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <header class="mb-10 overflow-hidden rounded-[2rem] border border-cyan-100 bg-white/85 p-7 shadow-xl shadow-cyan-100/60 backdrop-blur-sm sm:p-10">
+      <p class="text-xs font-black uppercase tracking-[0.18em] text-primary">Memorias Comunitarias</p>
+      <h1 class="mt-3 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">Galería de Salud IA</h1>
+      <p class="mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
+        Historias visuales de brigadas médicas, campañas preventivas y ferias de bienestar en cada barrio.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span class="rounded-full bg-cyan-100 px-3 py-1 text-xs font-bold text-cyan-700">Vacunación</span>
+        <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">Promoción de la salud</span>
+        <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-700">Comunidad activa</span>
+      </div>
+    </header>
+
+    <div class="gallery-grid">
+      <article class="gallery-card gallery-tall">
+        <img src="/assets/img/slide20.jpeg" alt="Galería 1" class="gallery-img">
+        <div class="gallery-overlay"><p>Jornada preventiva comunitaria</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="/assets/img/slide21.jpeg" alt="Galería 2" class="gallery-img">
+        <div class="gallery-overlay"><p>Atención integral familiar</p></div>
+      </article>
+      <article class="gallery-card gallery-wide">
+        <img src="/assets/img/slide22.jpeg" alt="Galería 3" class="gallery-img">
+        <div class="gallery-overlay"><p>Promoción de hábitos saludables</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="/assets/img/slide24.jpeg" alt="Galería 4" class="gallery-img">
+        <div class="gallery-overlay"><p>Seguimiento en barrios</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="/assets/img/slide25.jpg" alt="Galería 5" class="gallery-img">
+        <div class="gallery-overlay"><p>Equipo médico en campo</p></div>
+      </article>
+      <article class="gallery-card gallery-tall">
+        <img src="/assets/img/slide26.jpg" alt="Galería 6" class="gallery-img">
+        <div class="gallery-overlay"><p>Cobertura comunitaria ampliada</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="/assets/img/slide27.jpg" alt="Galería 7" class="gallery-img">
+        <div class="gallery-overlay"><p>Educación para la prevención</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="/assets/img/slide28.jpg" alt="Galería 8" class="gallery-img">
+        <div class="gallery-overlay"><p>Feria de control y chequeo</p></div>
+      </article>
+      <article class="gallery-card gallery-wide">
+        <img src="/assets/img/slide29.jpg" alt="Galería 9" class="gallery-img">
+        <div class="gallery-overlay"><p>Acciones de salud pública</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="/assets/img/slide30.jpg" alt="Galería 10" class="gallery-img">
+        <div class="gallery-overlay"><p>Acompañamiento ciudadano</p></div>
+      </article>
+      <article class="gallery-card gallery-tall">
+        <img src="/assets/img/slide31.jpg" alt="Galería 11" class="gallery-img">
+        <div class="gallery-overlay"><p>Cuidado cercano y humano</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="/assets/img/slide32.jpg" alt="Galería 12" class="gallery-img">
+        <div class="gallery-overlay"><p>Bienestar para todas las edades</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="/assets/img/slide33.jpeg" alt="Galería 13" class="gallery-img">
+        <div class="gallery-overlay"><p>Actividades de promoción</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="/assets/img/slide34.jpeg" alt="Galería 14" class="gallery-img">
+        <div class="gallery-overlay"><p>Compromiso por la comunidad</p></div>
+      </article>
+    </div>
+
+    <div class="mt-8 text-center">
+      <p class="inline-flex items-center rounded-full border border-cyan-100 bg-white px-4 py-2 text-xs font-bold tracking-wide text-slate-500 shadow-sm">
+        Salud IA · Galería viva de campañas y ferias
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .gallery-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 180px;
+      gap: 1.25rem;
+    }
+  }
+
+  .gallery-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    background: #ffffff;
+    min-height: 180px;
+    animation: revealUp 0.55s ease both;
+    transform-origin: center;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 18px 34px rgba(8, 47, 73, 0.16);
+  }
+
+  @media (min-width: 1024px) {
+    .gallery-wide {
+      grid-column: span 2 / span 2;
+    }
+
+    .gallery-tall {
+      grid-row: span 2 / span 2;
+    }
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 380ms ease;
+  }
+
+  .gallery-card:hover .gallery-img {
+    transform: scale(1.06);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.1rem 1rem 0.95rem;
+    background: linear-gradient(to top, rgba(2, 8, 23, 0.68), rgba(2, 8, 23, 0));
+    color: #f8fafc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  @keyframes revealUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

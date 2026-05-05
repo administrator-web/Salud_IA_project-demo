@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Salud IA | Portal Ciudadano</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#00A884",
+            secondary: "#0099CC",
+            light: "#F5F6F7",
+            dark: "#333333",
+            success: "#4CAF50",
+            danger: "#E53935"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"]
+          },
+          keyframes: {
+            shimmer: {
+              "0%": { backgroundPosition: "-120% 0" },
+              "100%": { backgroundPosition: "220% 0" }
+            },
+            rise: {
+              "0%": { opacity: "0", transform: "translateY(12px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" }
+            }
+          },
+          animation: {
+            shimmer: "shimmer 2.5s linear infinite",
+            rise: "rise 0.6s ease-out both"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-light text-slate-800 font-sans">
+  <app-root></app-root>
+</body>
+</html>
